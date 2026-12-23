@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7c视频历史观看记录_播放记录管理_观看记录同步教程</title>
+<meta name="description" content="7c视频历史观看记录管理中心，提供观看历史查询、播放记录同步与隐私清理方法，帮助用户找回上次观看进度并管理设备端记录。">
+<meta name="keywords" content="7c视频历史观看记录,观看记录管理,播放记录同步,观看记录清理">
+<meta property="og:title" content="7c视频历史观看记录管理中心">
+<meta property="og:description" content="查询、同步与管理显示设备端的7c视频历史观看记录，找回观看进度。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#12232e;
+  --ink-2:#33475b;
+  --muted:#5f7387;
+  --line:#dfe6ee;
+  --bg:#f2f6fa;
+  --paper:#ffffff;
+  --brand:#1f7a8c;
+  --brand-2:#2fa3b8;
+  --accent:#f0a04b;
+  --soft:#e6f2f5;
+  --radius:16px;
+  --shadow:0 8px 30px rgba(18,35,46,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-size:1rem;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;
+}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  min-height:4.25rem;
+}
+.logo{
+  font-size:1.12rem;font-weight:800;letter-spacing:.02em;
+  color:var(--ink);display:flex;align-items:center;gap:.55rem;white-space:nowrap;
+}
+.logo-mark{
+  width:2rem;height:2rem;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.5rem .78rem;border-radius:10px;
+  font-size:.94rem;color:var(--ink-2);font-weight:500;
+}
+.nav a:hover,.nav a.active{background:var(--soft);color:var(--brand)}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  width:2.75rem;height:2.6rem;border-radius:12px;font-size:1.1rem;cursor:pointer;
+}
+.nav-toggle:hover{background:#186574}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(47,163,184,.28),transparent 60%),
+    radial-gradient(700px 400px at 6% 110%,rgba(240,160,75,.18),transparent 62%),
+    linear-gradient(180deg,#ffffff,#eef5f9);
+  padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2.2rem,5vw,3.6rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;
+  color:var(--brand);background:var(--soft);padding:.3rem .8rem;border-radius:999px;
+  text-transform:uppercase;
+}
+h1{font-size:clamp(1.7rem,4.4vw,2.65rem);line-height:1.3;margin:.9rem 0 1rem;letter-spacing:-.01em}
+.hero p{color:var(--ink-2);font-size:clamp(.98rem,1.6vw,1.06rem);margin:0 0 1.4rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.78rem 1.5rem;border-radius:12px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.2s ease;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#186574;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.8rem;margin-top:1.9rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.55rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.84rem;color:var(--muted)}
+.hero-card{
+  background:var(--paper);border-radius:22px;box-shadow:var(--shadow);
+  padding:1.1rem;border:1px solid var(--line);
+}
+.hero-card img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-card .cap{font-size:.85rem;color:var(--muted);padding:.75rem .35rem .2rem;margin:0}
+
+/* generic section */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.sec-head{max-width:760px;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.35rem,3vw,1.9rem);margin:.4rem 0 .6rem;line-height:1.35}
+.sec-head p{color:var(--muted);margin:0}
+h3{font-size:1.05rem;margin:0 0 .5rem}
+
+/* features */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c6dbe3}
+.card .icon{
+  width:2.9rem;height:2.9rem;border-radius:12px;display:grid;place-items:center;
+  background:var(--soft);color:var(--brand);font-size:1.2rem;margin-bottom:.9rem;font-weight:700;
+}
+.card p{color:var(--ink-2);font-size:.94rem;margin:0}
+
+/* filter panel */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.3rem}
+.filter-bar input[type=search]{
+  flex:1 1 240px;min-width:0;padding:.7rem .95rem;border-radius:11px;
+  border:1px solid var(--line);background:#fbfdfe;font-size:.95rem;color:var(--ink);
+}
+.filter-bar input[type=search]::placeholder{color:#8ea0b0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);font-size:.86rem;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+.records{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem}
+.record{
+  border:1px solid var(--line);border-radius:14px;padding:1.15rem;background:#fbfdfe;
+  transition:.2s;
+}
+.record:hover{background:#fff;box-shadow:var(--shadow);transform:translateY(-3px)}
+.record-top{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start}
+.record h4{margin:0;font-size:1rem;line-height:1.5}
+.tag{font-size:.74rem;padding:.16rem .6rem;border-radius:999px;background:var(--soft);color:var(--brand);white-space:nowrap;font-weight:700}
+.record p{font-size:.9rem;color:var(--uniform,#5f7387);margin:.55rem 0 .9rem;color:var(--muted)}
+.progress{height:6px;background:#e3ebf1;border-radius:999px;overflow:hidden;margin-bottom:.8rem}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));border-radius:999px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)}
+.like{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .8rem;
+  cursor:pointer;font-size:.82rem;color:var(--ink-2);transition:.18s;
+}
+.like:hover{border-color:var(--accent);color:#b8741f}
+.like.on{background:#fff3e3;border-color:var(--accent);color:#b8741f;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.95rem}
+
+/* steps */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.step{
+  position:relative;background:var(--paper);border-radius:var(--radius);
+  border:1px solid var(--line);padding:1.5rem 1.3rem 1.3rem;
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.3rem;width:2rem;height:2rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;
+}
+.step p{font-size:.93rem;color:var(--ink-2);margin:.4rem 0 0}
+
+/* split content */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.split img{border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);width:100%}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.75rem;overflow:hidden}
+.faq-item summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:600;font-size:.97rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--ink);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";color:var(--brand);font-size:1.15rem;font-weight:700;transition:.2s}
+.faq-item[open] summary::after{content:"−"}
+.faq-item[open] summary{color:var(--brand);background:var(--soft)}
+.faq-body{padding:0 1.2rem 1.1rem;font-size:.93rem;color:var(--ink-2)}
+
+/* notice / table */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:.9rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--soft);color:var(--ink);font-weight:700}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f7fbfc}
+
+/* privacy cards with favorite toggle */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.tip p{font-size:.93rem;color:var(--ink-2);margin:.35rem 0 1rem}
+.tip-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.mini{
+  font-size:.82rem;padding:.35rem .8rem;border-radius:9px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);cursor:pointer;transition:.18s;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand)}
+.mini.fav{background:#e9f6f8;border-color:var(--brand-2);color:var(--brand);font-weight:700}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#12333d,#1f7a8c);
+  color:#e9f4f7;border-radius:24px;padding:clamp(1.8rem,5vw,3rem);
+  display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;
+}
+.cta h2{color:#fff;margin:0 0 .6rem;font-size:clamp(1.3rem,3vw,1.8rem)}
+.cta p{margin:0;color:#c6dde4;max-width:36rem;font-size:.96rem}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.cta .btn-ghost:hover{background:#fff;color:var(--brand)}
+
+/* footer */
+.site-footer{background:#0f2b33;color:#a9c4cc;padding:clamp(2rem,5vw,3rem) 0 1.5rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.5rem;font-size:.9rem}
+.site-footer a{color:#a9c4cc}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;
+  font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+.footer-note{font-size:.85rem;color:#8fb0ba;max-width:30rem}
+
+/* toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#12232e;color:#fff;padding:.75rem 1.2rem;border-radius:12px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:.25s;z-index:110;box-shadow:var(--shadow);
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:#186574}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;padding:.6rem .9rem 1rem}
+  .nav a{padding:.75rem .6rem;border-radius:10px}
+  .hero-stats{gap:1.2rem}
+  .cta{flex-direction:column;align-items:flex-start}
+  .footer-grid{grid-template-columns:1fr}
+  body{font-size:.97rem}
+}
+@media (max-width:480px){
+  .wrap{width:min(100% - 1.6rem,var(--maxw))}
+  .hero{padding-top:1.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo"><span class="logo-mark">7C</span>7c视频历史观看记录</a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav" aria-label="页面导航">
+      <ul>
+        <li><a href="#overview">记录概览</a></li>
+        <li><a href="#records">记录查询</a></li>
+        <li><a href="#sync">同步方法</a></li>
+        <li><a href="#privacy">隐私管理</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">观看记录管理中心</span>
+        <h1>7c视频历史观看记录：查询、同步与清理的完整指南</h1>
+        <p>在电视、手机与平板上追剧时，最让人头疼的往往不是片源，而是“上次看到哪一集”。7c视频历史观看记录会把每一台设备上的播放进度、观看时间与收藏条目整理成清晰的时间线，让你随时找回上次暂停的位置，也方便在换设备后继续观看。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#records">查看记录清单</a>
+          <a class="btn btn-ghost" href="#sync">了解多端同步</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>30 天</b><span>默认保留周期</span></div>
+          <div class="stat"><b>3 端</b><span>常用设备同步</span></div>
+          <div class="stat"><b>秒级</b><span>进度写入延迟</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://picsum.photos/seed/recordtimeline/900/560" alt="7c视频历史观看记录时间线界面示意，展示多设备播放进度" loading="eager">
+        <p class="cap">时间线视图将各终端的观看记录按最近播放排序，便于定位上次观看的剧集与片段。</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 概览 -->
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">记录概览</span>
+        <h2>7c视频历史观看记录包含哪些信息</h2>
+        <p>一份完整的观看记录不只是“看过什么”，它同时承载了进度、设备、时间与操作轨迹，是你管理观看体验的基础。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">▶</div>
+          <h3>播放进度与断点</h3>
+          <p>每条记录都会保存影片名称、第几集、当前时间点与总时长。重新打开同一影片时，7c视频历史观看记录会优先读取最近一次断点，避免从头播放带来的重复操作。</p>
+        </article>
+        <article class="card">
+          <div class="icon">⏱</div>
+          <h3>观看时间与频次</h3>
+          <p>系统按日期归档观看行为，标注首次播放时间和最近观看时间。连续多日追剧的用户可以通过时间排序快速判断哪些剧集还在更新，哪些已经追完。</p>
+        </article>
+        <article class="card">
+          <div class="icon">▤</div>
+          <h3>设备来源标记</h3>
+          <p>手机端、平板端与电视端的记录会带上设备标签。当同一账号在多个终端登录时，7c视频历史观看记录会合并展示并保留进度差异提示，防止误覆盖。</p>
+        </article>
+        <article class="card">
+          <div class="icon">✎</div>
+          <h3>记录操作留痕</h3>
+          <p>删除单条记录、批量清理和关闭记录功能等操作都会被标记，方便用户回溯自己做过哪些调整，也能在误删后判断是否还能通过重新登录恢复。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 记录查询 -->
+  <section id="records">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">记录查询</span>
+        <h2>按片名、分类快速筛选观看记录</h2>
+        <p>下面的清单展示了典型的观看记录样例，你可以输入片名关键词进行过滤，也可以点击标签切换分类；点赞按钮用来标记值得复看的条目。</p>
+      </div>
+      <div class="panel">
+        <div class="filter-bar">
+          <input type="search" id="recordSearch" placeholder="输入片名或剧情关键词，例如：深海、纪实" aria-label="搜索观看记录">
+          <div class="chips" id="chips" role="group" aria-label="分类筛选">
+            <button class="chip active" data-cat="全部">全部</button>
+            <button class="chip" data-cat="剧集">剧集</button>
+            <button class="chip" data-cat="纪实">纪实</button>
+            <button class="chip" data-cat="动画">动画</button>
+            <button class="chip" data-cat="生活">生活</button>
+          </div>
+        </div>
+        <div class="records" id="records"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 同步方法 -->
+  <section id="sync">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">同步方法</span>
+        <h2>让7c视频历史观看记录在不同设备之间保持一致</h2>
+        <p>多端同步的核心是同一账号、同一记录开关和稳定的网络连接。按下面四个步骤操作，通常可以在十几秒内完成进度合并。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>统一登录账号</h3>
+          <p>在所有终端使用同一个账号登录，并确认会员状态一致。未登录状态下产生的观看记录只保存在本机，无法参与7c视频历史观看记录的云端合并。</p>
+        </div>
+        <div class="step">
+          <h3>开启记录开关</h3>
+          <p>进入「设置—播放设置」，确认“记录观看进度”处于开启状态。关闭后新产生的播放行为不会写入记录，已有条目仍会保留直到手动清理。</p>
+        </div>
+        <div class="step">
+          <h3>先退出再进入</h3>
+          <p>让设备保持同一网络环境，先在旧设备退出播放页面，再在新设备打开同一影片。这样能避免两端同时写入造成进度冲突，记录时间点也更准确。</p>
+        </div>
+        <div class="step">
+          <h3>核对合并结果</h3>
+          <p>打开记录列表确认时间点、集数与设备标签是否更新。若发现进度停留在旧位置，可手动拖动进度条几秒触发一次写入，再返回列表刷新查看。</p>
+        </div>
+      </div>
+      <div class="split" style="margin-top:2.4rem">
+        <img src="https://picsum.photos/seed/multisync/860/560" alt="用户在同一账号下多设备同步7c视频历史观看记录的场景示意" loading="lazy">
+        <div>
+          <h3>为什么有的记录无法同步</h3>
+          <p>常见原因集中在三类：一是设备时间被手动修改，导致记录排序错乱，应以系统自动校准时间为准；二是账号在其他平台的历史数据尚未完成迁移，需要等待一次完整刷新；三是本地缓存过多，旧进度被优先读取，此时清理应用缓存后重新登录即可。</p>
+          <p>需要提醒的是，7c视频历史观看记录的保存依赖于稳定的写入时机。急速拖动进度条、频繁切换剧集或在播放中途直接强制关闭应用，都可能让最后一次进度丢失。比较稳妥的做法是在暂停播放后停留一两秒，让进度完成写入再退出。</p>
+          <p>对于家庭共用设备的场景，建议为每位成员建立独立账号，或在不同时段分别使用访客模式。这样查看7c视频历史观看记录时不会互相干扰，也不会把不相关的剧集混进同一份列表里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 参数表 -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">记录参数</span>
+        <h2>观看记录保留与存储策略一览</h2>
+        <p>不同账号类型在保留周期与设备数量上有差异，具体以下方说明为准，实际以应用内设置为准。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>项目</th><th>默认设置</th><th>可调整范围</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>记录保留时长</td><td>30 天</td><td>7 天 / 30 天 / 90 天</td><td>超过期限未播放的条目自动归档</td></tr>
+            <tr><td>同步设备数量</td><td>3 台</td><td>最多 5 台</td><td>超出后需先移除旧设备</td></tr>
+            <tr><td>进度写入间隔</td><td>每 10 秒</td><td>5～30 秒</td><td>间隔越短写入越频繁</td></tr>
+            <tr><td>离线记录</td><td>本地保留</td><td>开启 / 关闭</td><td>联网后合并至云端记录</td></tr>
+            <tr><td>批量清理</td><td>支持单选删除</td><td>按分类整批清理</td><td>清理后不可恢复</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 隐私管理 -->
+  <section id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">隐私管理</span>
+        <h2>清理与管理观看记录的三条稳妥路径</h2>
+        <p>观看记录涉及个人偏好，清理前建议先确认是否需要保留进度。以下操作可以帮助你在不误删重要内容的前提下维护列表整洁，也可将常用技巧收藏起来。</p>
+      </div>
+      <div class="tips">
+        <article class="tip">
+          <h3>单条删除</h3>
+          <p>在记录列表中选择目标条目，点击删除即可移除该条进度。适合看完整部剧集后的收尾整理，不影响其他记录。</p>
+          <div class="tip-actions">
+            <button class="mini fav" data-fav="0">已收藏</button>
+            <button class="mini" data-copy="隐私管理：单条删除观看记录的操作要点">复制链接</button>
+          </div>
+        </article>
+        <article class="tip">
+          <h3>按分类清理</h3>
+          <p>将剧集、纪实、动画等分类整批清空，比逐条操作更高效。清理前请确认已记住关键时间点，避免反复查找。</p>
+          <div class="tip-actions">
+            <button class="mini" data-fav="1">收藏</button>
+            <button class="mini" data-copy="隐私管理：按分类清理观看记录的步骤说明">复制链接</button>
+          </div>
+        </article>
+        <article class="tip">
+          <h3>用完即清模式</h3>
+          <p>在共用设备上开启此模式，退出登录时自动清理本机观看记录，既不影响账号云端数据，也减少他人看到观看偏好的机会。</p>
+          <div class="tip-actions">
+            <button class="mini" data-fav="2">收藏</button>
+            <button class="mini" data-copy="隐私管理：共用设备开启用完即清模式的方法">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于7c视频历史观看记录的高频疑问</h2>
+        <p>以下问题来自日常使用场景的高频反馈，点击标题即可展开查看解答。</p>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>为什么换设备后找不到上次的观看记录？</summary>
+        <div class="faq-body">请先确认新旧设备登录的是同一个账号，并且“记录观看进度”开关均处于开启状态。若条件满足仍未显示，可尝试在记录列表中下拉刷新，或退出账号后重新登录，触发一次完整的记录同步。</div>
+      </details>
+      <details class="faq-item">
+        <summary>删除观看记录后还能恢复吗？</summary>
+        <div class="faq-body">手动删除的记录不会保留备份，无法直接恢复。需要重新打开对应影片并观看片刻，系统才会生成新的记录条目，且原来的时间点信息不会保留。</div>
+      </details>
+      <details class="faq-item">
+        <summary>记录里的时间点与实际进度不一致怎么办？</summary>
+        <div class="faq-body">这种情况多由多设备同时播放造成。建议只在一台设备上继续观看，其余端退出播放页面；随后在新设备上手动拖动进度条并停留数秒，让新的进度覆盖旧记录。</div>
+      </details>
+      <details class="faq-item">
+        <summary>关闭记录功能后，之前的记录会立刻消失吗？</summary>
+        <div class="faq-body">不会。关闭后只是停止记录新的播放行为，已有条目仍会按保留期限保存在列表中，你可以自行选择手动清理，或等待其到期自动归档。</div>
+      </details>
+      <details class="faq-item">
+        <summary>一个账号最多能同步几台设备？</summary>
+        <div class="faq-body">默认同步上限为三台，可在设置中调整至最多五台。超过上限时需要在设备列表里移除不常用的终端，移除后该设备的本地记录不再参与合并。</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把观看进度交给7c视频历史观看记录</h2>
+          <p>无论是通勤路上用手机看半集，还是回家后在大屏电视上接着追，一份可靠的记录都能省去反复定位的麻烦。先整理一次列表，再开启多端同步，观看体验会顺畅很多。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#records">回到记录清单</a>
+          <a class="btn btn-ghost" href="#sync">查看同步步骤</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>7c视频历史观看记录</h3>
+        <p class="footer-note">专注于观看记录查询、多端同步与隐私清理的说明站点，帮助你找回上次观看的位置，并让记录列表始终保持整洁可读。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#overview">记录概览</a></li>
+          <li><a href="#records">记录查询</a></li>
+          <li><a href="#sync">同步方法</a></li>
+          <li><a href="#privacy">隐私管理</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门关键词</h3>
+        <ul>
+          <li><a href="#records">观看记录筛选</a></li>
+          <li><a href="#sync">播放记录同步</a></li>
+          <li><a href="#privacy">观看记录清理</a></li>
+          <li><a href="#overview">进度断点找回</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 7c视频历史观看记录管理中心 · 内容仅供使用参考</span>
+      <span>更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var data = [
+    {title:"深海回声 第 12 集", cat:"剧集", desc:"纪录式剧集，讲述深海探测队的一次连续作业。", progress:76, time:"12 月 2 日 21:40", device:"电视端", likes:128},
+    {title:"城市漫游 纪实特辑", cat:"纪实", desc:"城市街巷与旧城改造的观察记录，节奏舒缓。", progress:41, time:"12 月 1 日 08:15", device:"手机端", likes:96},
+    {title:"小格鲁的旅行 第 5 集", cat:"动画", desc:"面向亲子观看的短篇动画，单集时长约 12 分钟。", progress:92, time:"11 月 30 日 19:05", device:"平板端", likes:143},
+    {title:"厨房一小时 冬日晚餐", cat:"生活", desc:"以家常菜为主题的生活类内容，含分步骤讲解。", progress:58, time:"11 月 29 日 12:30", device:"手机端", likes:87},
+    {title:"深海回声 第 11 集", cat:"剧集", desc:"上一次观看停留在设备交接环节，可在本集继续。", progress:100, time:"11 月 28 日 22:10", device:"电视端", likes:110},
+    {title:"高原之光 纪实篇", cat:"纪实", desc:"高原科考队的日常工作记录，含多组航拍镜头。", progress:33, time:"11 月 27 日 17:45", device:"平板端", likes:75}
+  ];
+
+  var recordsEl = document.getElementById("records");
+  var searchEl = document.getElementById("recordSearch");
+  var chipsEl = document.getElementById("chips");
+  var currentCat = "全部";
+
+  function render(){
+    var kw = (searchEl.value || "").trim().toLowerCase();
+    var list = data.filter(function(item){
+      var catOk = currentCat === "全部" || item.cat === currentCat;
+      var kwOk = kw === "" || item.title.toLowerCase().indexOf(kw) > -1 || item.desc.toLowerCase().indexOf(kw) > -1;
+      return catOk && kwOk;
+    });
+
+    if(!list.length){
+      recordsEl.innerHTML = '<p class="empty">没有匹配的观看记录，请更换关键词或切换分类后重试。</p>';
+      return;
+    }
+
+    recordsEl.innerHTML = list.map(function(item, idx){
+      var realIdx = data.indexOf(item);
+      return '<article class="record">' +
+        '<div class="record-top"><h4>' + item.title + '</h4><span class="tag">' + item.cat + '</span></div>' +
+        '<p>' + item.desc + '</p>' +
+        '<div class="progress" aria-hidden="true"><i style="width:' + item.progress + '%"></i></div>' +
+        '<div class="meta"><span>' + item.time + ' · ' + item.device + '</span>' +
+        '<button class="like" data-i="' + realIdx + '" aria-label="为这条记录点赞">♡ ' + item.likes + '</button></div>' +
+        '</article>';
+    }).join("");
+
+    recordsEl.querySelectorAll(".like").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var i = parseInt(btn.getAttribute("data-i"), 10);
+        var on = btn.classList.toggle("on");
+        data[i].likes += on ? 1 : -1;
+        btn.textContent = (on ? "♥ " : "♡ ") + data[i].likes;
+        showToast(on ? "已为这条观看记录点赞" : "已取消点赞");
+      });
+    });
+  }
+
+  searchEl.addEventListener("input", render);
+  chipsEl.addEventListener("click", function(e){
+    var btn = e.target.closest(".chip");
+    if(!btn) return;
+    chipsEl.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("active"); });
+    btn.classList.add("active");
+    currentCat = btn.getAttribute("data-cat");
+    render();
+  });
+  render();
+
+  /* 收藏状态切换 */
+  document.querySelectorAll("[data-fav]").forEach(function(btn){
+    var on = btn.classList.contains("fav");
+    btn.addEventListener("click", function(){
+      on = !on;
+      btn.classList.toggle("fav", on);
+      btn.textContent = on ? "已收藏" : "收藏";
+      showToast(on ? "已加入收藏" : "已取消收藏");
+    });
+  });
+
+  /* 复制提示 */
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy");
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast("链接已复制到剪贴板");
+        }).catch(function(){ showToast("复制失败，请手动复制"); });
+      } else {
+        showToast("当前浏览器不支持自动复制，请手动复制");
+      }
+    });
+  });
+
+  /* toast */
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById("navToggle");
+  var nav = document.getElementById("nav");
+  navToggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.textContent = open ? "✕" : "☰";
+  });
+  nav.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.textContent = "☰";
+    });
+  });
+
+  /* 回到顶部 & 导航高亮 */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function(){
+    toTop.classList.toggle("show", window.scrollY > 400);
+  }, {passive:true});
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if("IntersectionObserver" in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "7c视频历史观看记录",
+  "alternateName": "7c视频历史观看记录管理中心",
+  "url": "https://www.example.com/7c-video-history/",
+  "description": "提供7c视频历史观看记录的查询、多端同步与隐私清理说明，帮助用户找回上次观看进度。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "7c视频历史观看记录管理中心"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/7c-video-history/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "dateModified": "2026-12-03"
+}
+</script>
+</body>
+</html>
